@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prompts Collection</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #f0f0f0;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .page-header .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffffff15, #ffffff08);
+    border: 1px solid #ffffff20;
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 20px;
+  }
+
+  .page-header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 span {
+    background: linear-gradient(135deg, #fff 0%, #888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .page-header p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .prompts-grid {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prompt-card {
+    background: linear-gradient(160deg, #1a1a1a, #111);
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .prompt-card:hover {
+    border-color: #3a3a3a;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid #1f1f1f;
+  }
+
+  .card-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #222;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #888;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ccc;
+    letter-spacing: 0.3px;
+  }
+
+  .card-tag {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .tag-logo    { background: #1e2a1e; color: #5a9e5a; border: 1px solid #2a3e2a; }
+  .tag-product { background: #1e1e2a; color: #5a5a9e; border: 1px solid #2a2a3e; }
+  .tag-sport   { background: #2a1e1e; color: #9e5a5a; border: 1px solid #3e2a2a; }
+  .tag-doodle  { background: #2a251e; color: #9e855a; border: 1px solid #3e352a; }
+  .tag-ui      { background: #1e2a28; color: #5a9e95; border: 1px solid #2a3e3a; }
+
+  .card-body {
+    padding: 18px 22px 20px;
+  }
+
+  .prompt-text {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #bbb;
+    font-weight: 400;
+    white-space: pre-wrap;
+    word-break: break-word;
+    user-select: text;
+  }
+
+  .card-footer {
+    padding: 12px 22px 16px;
+    border-top: 1px solid #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .copy-hint {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.3px;
+  }
+
+  .copy-btn {
+    background: #1f1f1f;
+    border: 1px solid #2f2f2f;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+
+  .copy-btn:hover { background: #282828; color: #ccc; border-color: #404040; }
+  .copy-btn.copied { background: #1e2a1e; color: #5a9e5a; border-color: #2a3e2a; }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 48px;
+    color: #333;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">AI Prompt Collection</div>
+  <h1><span>Prompts pronti</span><br>da copiare e usare</h1>
+  <p>Seleziona il testo di ogni prompt, copialo e incollalo direttamente in ChatGPT Image o Gemini.</p>
+</div>
+
+<div class="prompts-grid">
+
+  <!-- PROMPT 1 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="card-label">
+        <div class="card-number">01</div>
+        <span class="card-title">Logo Metallico — CBF / FFF / RFEF</span>
+      </div>
+      <span class="card-tag tag-logo">Logo</span>
+    </div>
+    <div class="card-body">
+      <div class="prompt-text" id="p1">Ultra detailed silver metallic logo floating on a pure matte black background, ultra high contrast composition, monochromatic futuristic aesthetic, luxury minimalist branding design, brushed chrome material with microscopic metal texture, premium reflective surface with controlled highlights, cinematic soft light diffusion, deep shadows with subtle gradient falloff, dramatic rim lighting shaping the logo silhouette, rendered in Cinema 4D Octane Render, ACES tone mapping, global illumination, ultra clean composition, futuristic industrial design language, subtle atmospheric haze, elegant negative space, realistic metallic reflections, dark ambient environment, sharp edges with smooth bevels, precision-crafted logo geometry, studio lighting setup with softbox reflections and controlled specular highlights, minimal visual noise, hyper realistic render, ultra crisp details, black-on-silver visual hierarchy, luxury tech brand identity aesthetic, volumetric soft lighting, physically accurate materials, high dynamic range, modern sci-fi product advertisement feel, centered composition, premium futuristic texture work, 8K render quality, no distortion, no extra elements, no text artifacts, visually balanced composition, soft light texture, cinematic contrast, sophisticated visual depth, ultra refined render quality, Gemini optimized, correct reflections, realistic shadow behavior, ultra polished metallic finish</div>
+    </div>
+    <div class="card-footer">
+      <span class="copy-hint">Seleziona tutto il testo sopra</span>
+      <button class="copy-btn" onclick="copyPrompt('p1', this)">Copia</button>
+    </div>
+  </div>
+
+  <!-- PROMPT 2 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="card-label">
+        <div class="card-number">02</div>
+        <span class="card-title">Trio Loghi — FFF + RFEF + CBF</span>
+      </div>
+      <span class="card-tag tag-logo">Logo</span>
+    </div>
+    <div class="card-body">
+      <div class="prompt-text" id="p2">Ultra detailed trio of national football federation logos floating in perfect triangular formation on a pure matte black background — France FFF hexagonal silver chrome shield with Gallic rooster and two golden stars top-left, Spain RFEF crimson and gold heraldic crest with Pillars of Hercules and single golden star top-right, Brazil CBF blue and gold shield with white southern cross diamond and five green stars bottom-center. All three logos rendered in brushed chrome and polished metallic materials with microscopic metal texture, subtle color-coded tones differentiating each federation — cool silver for France, warm gold-crimson for Spain, electric blue-gold for Brazil. Each logo casts dramatic rim lighting shaping its silhouette while harmonizing with the overall composition, realistic metallic reflections with physically accurate inter-object light bouncing, deep shadows with subtle gradient falloff between the three floating crests. Rendered in Cinema 4D Octane Render, ACES tone mapping, global illumination, studio softbox lighting with controlled specular highlights, volumetric soft lighting, HDR. Perfectly balanced triangular composition with equal visual weight, elegant negative space, sharp heraldic edges with smooth bevels, ultra crisp details on every heraldic element, subtle atmospheric haze connecting the three elements, depth-of-field separation between foreground and background logos. 8K render quality, no distortion, no extra elements, no text artifacts, ultra polished metallic finish.</div>
+    </div>
+    <div class="card-footer">
+      <span class="copy-hint">Seleziona tutto il testo sopra</span>
+      <button class="copy-btn" onclick="copyPrompt('p2', this)">Copia</button>
+    </div>
+  </div>
+
+  <!-- PROMPT 3 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="card-label">
+        <div class="card-number">03</div>
+        <span class="card-title">Doodle Illustration — Foto → Schizzo</span>
+      </div>
+      <span class="card-tag tag-doodle">Doodle</span>
+    </div>
+    <div class="card-body">
+      <div class="prompt-text" id="p3">Turn this photo into a chaotic funny doodle illustration, intentionally messy and low-skill, as if drawn quickly with a cheap marker, crayon, or worn-out felt pen on paper. Create exaggerated facial features with awkward proportions, uneven eyes, oversized head, tiny body, crooked smile, and clumsy anatomy while still keeping the person recognizable. Use rough childish sketch lines, shaky hand-drawn strokes, visible scribbles, overlapping outlines, accidental marks, and random doodles around the scene. Add a simple cartoon-style background with badly drawn buildings, trees, clouds, street elements, and uneven perspective. Coloring should look careless and imperfect, with visible stroke texture, inconsistent fill areas, wax crayon texture, marker bleed, and irregular shading. Include playful imperfections like crossed-out lines, unfinished details, random arrows, tiny notes, stars, swirls, and abstract scribbles. Overall aesthetic should feel humorous, spontaneous, handmade, energetic, goofy, and intentionally unpolished, resembling a child's sketchbook mixed with absurd internet meme art. High texture detail, paper grain visible, asymmetrical composition, awkward framing, expressive doodle chaos, raw sketch energy.</div>
+    </div>
+    <div class="card-footer">
+      <span class="copy-hint">Seleziona tutto il testo sopra</span>
+      <button class="copy-btn" onclick="copyPrompt('p3', this)">Copia</button>
+    </div>
+  </div>
+
+  <!-- PROMPT 4 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="card-label">
+        <div class="card-number">04</div>
+        <span class="card-title">Exploded View — Adidas F50+ FG</span>
+      </div>
+      <span class="card-tag tag-product">Product</span>
+    </div>
+    <div class="card-body">
+      <div class="prompt-text" id="p4">Ultra realistic levitating Adidas F50+ FG football boots in a precision exploded-view configuration, both boots floating perfectly aligned in mid-air. Speedframe outsole plate suspended independently with microscopic realism, iridescent holographic soleplate revealing gold internal stud architecture, laceless Primeknit upper fabric threads separated in flawless engineering order, carbon-reinforced chassis and heel counter floating with clean spatial balance, FG conical studs exploded outward in perfect radial symmetry. Dramatic black studio background with subtle volumetric haze, high contrast professional lighting, ray-traced shadows, realistic reflections and refractions across curved thermoplastic surfaces, depth layering emphasizing construction precision. Vivid coral salmon pink and black Three Stripes colorway with full chromatic accuracy, iridescent holographic outsole glowing with rainbow oil-slick effect, cream white heel accent visible, realistic Primeknit mesh and thermoplastic surfaces. Captured with Canon EOS R5, RF 100mm Macro Lens, f/5.6, studio softbox lighting with rim light accents, HDR rendering, physically accurate materials, museum-grade product photography, 8K, no distortion, no floating artifacts, cinematic composition, advanced football boot engineering visualized with extreme realism and precision.</div>
+    </div>
+    <div class="card-footer">
+      <span class="copy-hint">Seleziona tutto il testo sopra</span>
+      <button class="copy-btn" onclick="copyPrompt('p4', this)">Copia</button>
+    </div>
+  </div>
+
+  <!-- PROMPT 5 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="card-label">
+        <div class="card-number">05</div>
+        <span class="card-title">Exploded View — Sony Alpha / Camera</span>
+      </div>
+      <span class="card-tag tag-product">Product</span>
+    </div>
+    <div class="card-body">
+      <div class="prompt-text" id="p5">Ultra realistic levitating camera captured in a precision exploded-view configuration, every internal component floating perfectly aligned in mid-air, cinematic technical disassembly, ultra detailed optical lens elements suspended independently with microscopic realism, transparent glass layers reflecting studio light with physical accuracy, polished aluminum structure, visible internal mechanics, screws, sensor module, aperture blades and lens housing separated in flawless engineering order, macro cinematic photography, dramatic black studio background with subtle volumetric haze, realistic reflections and refractions across curved optical glass, high contrast professional lighting, ray-traced shadows, depth layering emphasizing construction precision, luxury industrial design aesthetic, hyper detailed textures, photorealistic materials, engineering showcase style, sharp focus from foreground to background, captured with Canon EOS R5, RF 100mm Macro Lens, f/5.6, HDR rendering, physically accurate optics, studio softbox lighting combined with rim light accents, ultra high-res, correct proportions, premium product visualization, futuristic technical presentation, floating parts symmetrically distributed with clean spatial balance, realistic metallic surfaces, no distortion, no floating artifacts, museum-grade product photography, cinematic composition, advanced optical engineering visualized with extreme realism and precision</div>
+    </div>
+    <div class="card-footer">
+      <span class="copy-hint">Seleziona tutto il testo sopra</span>
+      <button class="copy-btn" onclick="copyPrompt('p5', this)">Copia</button>
+    </div>
+  </div>
+
+  <!-- PROMPT 6 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="card-label">
+        <div class="card-number">06</div>
+        <span class="card-title">The Last Dance — Poster Cinematico</span>
+      </div>
+      <span class="card-tag tag-sport">Sport</span>
+    </div>
+    <div class="card-body">
+      <div class="prompt-text" id="p6">Ultra-photorealistic cinematic sports poster of Lionel Messi and Cristiano Ronaldo inside a UFC octagon, intense pre-fight staredown — standing close, dominant heroic body language, dramatic eye contact. Waist-up framing, powerful and emotionally charged. Messi in Argentina light blue and white jersey number 10, Ronaldo in Portugal dark red jersey number 7, hyper-realistic facial accuracy, detailed skin texture, authentic physiques.
+
+Background: White House South Lawn with golden monumental lighting, deep blue-purple twilight sky. Octagon black canvas, low ground fog, volumetric spotlight beams through atmospheric haze, faint crowd in background bokeh.
+
+Typography: bold cinematic "THE LAST DANCE" in gold metallic serif font, clean and prestigious. No other text.
+
+Technical: 8K photorealistic, three-point cinematic lighting, cool blue rim light, warm amber fill, realistic fabric folds, ACES color grading, HDR, high contrast, subtle smoke and fog, sharp focus, symmetrical composition. No cartoon style, no distortion, no clutter.
+
+Mood: monumental, emotional, legendary — the final chapter of the greatest rivalry in football history.</div>
+    </div>
+    <div class="card-footer">
+      <span class="copy-hint">Seleziona tutto il testo sopra</span>
+      <button class="copy-btn" onclick="copyPrompt('p6', this)">Copia</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">— Tutti i prompt sono ottimizzati per ChatGPT Image 2 e Gemini —</div>
+
+<script>
+function copyPrompt(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copiato';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copia';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
